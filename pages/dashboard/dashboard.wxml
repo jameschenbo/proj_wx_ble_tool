@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="card header-card">
+    <view class="update-time text-gray">最后更新：{{updateTime}}</view>
+  </view>
+
+  <view class="data-grid">
+    <view class="data-card">
+      <view class="data-icon">🌡️</view>
+      <view class="data-value">{{data.temperature}}°C</view>
+      <view class="data-label">温度</view>
+    </view>
+    
+    <view class="data-card">
+      <view class="data-icon">💧</view>
+      <view class="data-value">{{data.humidity}}%</view>
+      <view class="data-label">湿度</view>
+    </view>
+    
+    <view class="data-card">
+      <view class="data-icon">🔋</view>
+      <view class="data-value">{{data.battery}}%</view>
+      <view class="data-label">电量</view>
+    </view>
+    
+    <view class="data-card">
+      <view class="data-icon">📶</view>
+      <view class="data-value">{{data.rssi}} dBm</view>
+      <view class="data-label">信号</view>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="chart-title">温度趋势</view>
+    <view class="chart-container">
+      <view class="chart-bars">
+        <view class="bar-item" wx:for="{{history}}" wx:key="index">
+          <view class="bar" style="height: {{item.temperature * 2}}rpx; background: linear-gradient(180deg, #1890FF 0%, #69c0ff 100%);"></view>
+          <view class="bar-label">{{item.time}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card info-card">
+    <view class="info-item">
+      <view class="info-label">设备状态</view>
+      <view class="info-value text-success">在线</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">固件版本</view>
+      <view class="info-value">v1.0.0</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">运行时间</view>
+      <view class="info-value">{{data.uptime}}</view>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="refreshData">刷新数据</button>
+</view>

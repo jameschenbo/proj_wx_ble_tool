@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card">
+    <view class="header">
+      <text class="title">BLE设备扫描</text>
+      <view class="status {{isScanning ? 'scanning' : ''}}">
+        <view class="dot"></view>
+        <text>{{isScanning ? '扫描中' : '已停止'}}</text>
+      </view>
+    </view>
+    
+    <view class="btn-group">
+      <button class="btn-primary {{isScanning ? 'stop' : ''}}" bindtap="toggleScan">
+        {{isScanning ? '停止扫描' : '开始扫描'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="device-list">
+    <view class="list-header">
+      <text>发现 {{devices.length}} 个设备</text>
+    </view>
+    
+    <block wx:if="{{devices.length > 0}}">
+      <view class="card device-item" wx:for="{{devices}}" wx:key="deviceId" bindtap="connectDevice" data-id="{{item.deviceId}}" data-name="{{item.name}}">
+        <view class="device-info">
+          <view class="device-name">{{item.name}}</view>
+          <view class="device-id text-gray">{{item.deviceId}}</view>
+        </view>
+        <view class="device-rssi">
+          <text class="rssi-value">{{item.RSSI}} dBm</text>
+          <text class="rssi-strength text-primary">{{getSignalStrength(item.RSSI)}}</text>
+        </view>
+      </view>
+    </block>
+    
+    <view class="empty" wx:else>
+      <view class="empty-icon">📡</view>
+      <text class="empty-text">点击"开始扫描"查找周围的BLE设备</text>
+    </view>
+  </view>
+</view>

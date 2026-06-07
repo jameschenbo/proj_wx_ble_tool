@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">固件升级</view>
+    
+    <view class="file-info" wx:if="{{fileInfo.name}}">
+      <view class="file-icon">📦</view>
+      <view class="file-details">
+        <view class="file-name">{{fileInfo.name}}</view>
+        <view class="file-size text-gray">{{fileInfo.size}}</view>
+      </view>
+      <view class="delete-icon" bindtap="clearFile">✕</view>
+    </view>
+    
+    <view class="select-file" wx:else bindtap="selectFile">
+      <view class="select-icon">📁</view>
+      <view class="select-text">点击选择固件文件</view>
+      <view class="select-desc text-gray">支持 .bin 格式文件</view>
+    </view>
+  </view>
+
+  <view class="card progress-card" wx:if="{{upgrading}}">
+    <view class="progress-title">升级进度</view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress}}%"></view>
+    </view>
+    <view class="progress-text">{{progress}}%</view>
+    <view class="progress-status text-gray">{{statusText}}</view>
+  </view>
+
+  <view class="card result-card" wx:if="{{resultStatus !== ''}}">
+    <view class="result-icon">{{resultStatus === 'success' ? '✅' : '❌'}}</view>
+    <view class="result-text">{{resultStatus === 'success' ? '升级成功！' : '升级失败，请重试'}}</view>
+  </view>
+
+  <button class="btn-primary" bindtap="startUpgrade" disabled="{{!fileInfo.name || upgrading}}">
+    {{upgrading ? '升级中...' : '开始升级'}}
+  </button>
+</view>

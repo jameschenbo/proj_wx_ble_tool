@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="card device-status">
+    <view class="status-header">
+      <view class="status-icon">🔗</view>
+      <view class="status-info">
+        <view class="device-name">{{deviceName}}</view>
+        <view class="connected-badge">
+          <view class="badge-dot"></view>
+          <text>已连接</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="function-list">
+    <view class="function-item" bindtap="goToConfig">
+      <view class="function-icon config-icon">📶</view>
+      <view class="function-content">
+        <view class="function-title">WiFi配网</view>
+        <view class="function-desc text-gray">配置设备连接WiFi网络</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="function-item" bindtap="goToOta">
+      <view class="function-icon ota-icon">⬆️</view>
+      <view class="function-content">
+        <view class="function-title">固件升级</view>
+        <view class="function-desc text-gray">升级设备固件至最新版本</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="function-item" bindtap="goToDashboard">
+      <view class="function-icon dashboard-icon">📊</view>
+      <view class="function-content">
+        <view class="function-title">数据看板</view>
+        <view class="function-desc text-gray">查看设备实时传感器数据</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <view class="disconnect-btn">
+    <button class="btn-secondary" bindtap="disconnect">断开连接</button>
+  </view>
+</view>
